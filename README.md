@@ -1,12 +1,12 @@
 # Master LaTeX Database
 
-A small LaTeX starter kit for notes, homework, lecture/discussion handouts, and lab reports.
+Master LaTeX Database is a LaTeX starter kit for notes, homework, lecture and discussion handouts, and lab reports.
 
-The repo is meant to hold source files only. PDFs, logs, aux files, and latexmk output folders are ignored so Git stays readable.
+This repository stores source files only. The `.gitignore` file excludes PDFs, logs, `.aux` files, and `latexmk` output folders.
 
 ## What is inside
 
-```
+```text
 tex/
   core/       shared packages, colors, macros, and TikZ helpers
   styles/     document styles for notes, homework, and reports
@@ -18,12 +18,12 @@ projects/
   lecture/      lecture notes example
   discussion/   discussion notes example
   reports/      lab report template
-  textbook/src/ longer notes/textbook example
+  textbook/src/ longer notes and textbook example
 ```
 
 ## Build
 
-Install a TeX distribution with XeLaTeX and latexmk. Then compile the file you are working on.
+Install a TeX distribution with XeLaTeX and `latexmk`. Run `latexmk` inside the project directory you want to compile:
 
 ```sh
 cd projects/homework
@@ -45,7 +45,7 @@ cd projects/reports
 latexmk -xelatex Master_Lab_Report_Template.tex
 ```
 
-Textbook build:
+To build the textbook into its separate output directory, pass `-outdir=../output`:
 
 ```sh
 cd projects/textbook/src
@@ -54,13 +54,13 @@ latexmk -xelatex -outdir=../output main.tex
 
 ## Clean
 
-Most generated files are ignored by `.gitignore`. To clean a working directory:
+The `.gitignore` file excludes most generated build files. To delete generated files from a working directory, run:
 
 ```sh
 latexmk -C
 ```
 
-If latexmk created a per-file output folder, remove that folder too. Example:
+If `latexmk` created a per-file output folder, remove that folder as well. For example, delete the homework template output folder with this command:
 
 ```sh
 rm -rf projects/homework/homework_template
@@ -68,12 +68,12 @@ rm -rf projects/homework/homework_template
 
 ## Editing the shared style
 
-- Colors: `tex/core/colors.tex`
-- Shared macros: `tex/core/base.tex`
-- Notes/textbook layout: `tex/styles/notes.tex`
-- Homework layout: `tex/styles/homework.tex`
-- Lab report layout: `tex/styles/report/lab-report-template.sty`
+- Edit `tex/core/colors.tex` to change colors.
+- Edit `tex/core/base.tex` to change shared macros.
+- Edit `tex/styles/notes.tex` to change the notes and textbook layout.
+- Edit `tex/styles/homework.tex` to change the homework layout.
+- Edit `tex/styles/report/lab-report-template.sty` to change the lab report layout.
 
-Keep new reusable commands in `tex/core/` or `tex/styles/`. Keep class-specific content in `projects/`.
+Put reusable commands in `tex/core/` or `tex/styles/`. Keep class-specific content in `projects/`.
 
-More build details are in `docs/quickstart.md`.
+Read `docs/quickstart.md` for more build details.
